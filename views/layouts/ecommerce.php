@@ -21,7 +21,7 @@ if (!in_array($__lang, $__allowedLangs, true)) {
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="POS Stock">
+    <meta name="apple-mobile-web-app-title" content="Thiengtham">
     <link rel="apple-touch-icon" href="<?= url('/public/apple-touch-icon.png') ?>">
 
     <script>

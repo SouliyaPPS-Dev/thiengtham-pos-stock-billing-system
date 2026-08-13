@@ -1,6 +1,6 @@
 {
   "name": "Thiengtham",
-  "short_name": "{{settings.site_short_name}}",
+  "short_name": "Thiengtham",
   "description": "{{settings.site_description}}",
   "id": "pos-stock-app-v1",
   "start_url": "../",
