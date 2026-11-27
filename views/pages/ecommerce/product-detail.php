@@ -13,7 +13,7 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <!-- Breadcrumb -->
     <div class="flex items-center gap-2 text-sm text-muted-foreground mb-6">
-        <a href="<?= url('/') ?>" class="hover:text-sky-600 transition-colors"><i class="fas fa-home"></i></a>
+        <a href="<?= url('/shop') ?>" class="hover:text-sky-600 transition-colors"><i class="fas fa-store"></i></a>
         <span>/</span>
         <a href="<?= url('/products') ?>" class="hover:text-sky-600 transition-colors">ສິນຄ້າທັງໝົດ</a>
         <?php if (!empty($product['category_name'])): ?>

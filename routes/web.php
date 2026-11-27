@@ -3,9 +3,9 @@
 return [
     // ============================================================
     // E-COMMERCE SYSTEM (public, no auth required)
-    // Route: /
     // ============================================================
-    '/'                 => ['Ecommerce\HomeController', 'index'],
+    '/'                 => ['Ecommerce\HomeController', 'landing'],
+    '/shop'             => ['Ecommerce\HomeController', 'index'],
     '/products'         => ['Ecommerce\ProductController', 'index'],
     '/products/{slug}'  => ['Ecommerce\ProductController', 'show'],
     '/category/{slug}'  => ['Ecommerce\ProductController', 'category'],

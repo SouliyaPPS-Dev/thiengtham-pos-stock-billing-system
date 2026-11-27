@@ -209,7 +209,7 @@
         <a href="<?= url('/account#orders') ?>" class="inline-flex items-center gap-2 border border-border text-foreground/70 font-bold px-8 py-3.5 rounded-xl hover:bg-gray-50 transition-all">
             <i class="fas fa-box"></i> ຄຳສັ່ງຊື້ຂອງຂ້ອຍ
         </a>
-        <a href="<?= url('/') ?>" class="inline-flex items-center gap-2 border border-border text-foreground/70 font-bold px-8 py-3.5 rounded-xl hover:bg-gray-50 transition-all">
+        <a href="<?= url('/shop') ?>" class="inline-flex items-center gap-2 border border-border text-foreground/70 font-bold px-8 py-3.5 rounded-xl hover:bg-gray-50 transition-all">
             <i class="fas fa-home"></i> ກັບໄປໜ້າຫຼັກ
         </a>
     </div>

@@ -80,7 +80,7 @@ if (!in_array($__lang, $__allowedLangs, true)) {
                     <button @click="mobileMenu = !mobileMenu" class="lg:hidden h-10 w-10 rounded-xl flex items-center justify-center text-muted-foreground hover:bg-muted transition-colors">
                         <i class="fas fa-bars text-lg"></i>
                     </button>
-                    <a href="<?= url('/') ?>" class="flex items-center gap-2.5 flex-shrink-0 group">
+                    <a href="<?= url('/shop') ?>" class="flex items-center gap-2.5 flex-shrink-0 group">
                         <?php $__logo = get_store_logo(); if ($__logo): ?>
                         <div class="h-10 w-10 rounded-xl overflow-hidden flex-shrink-0 bg-card border border-border group-hover:scale-105 group-hover:rotate-3 duration-300 transition-all shadow-sm">
                             <img src="<?= htmlspecialchars($__logo) ?>" class="h-full w-full object-cover">
@@ -194,10 +194,13 @@ if (!in_array($__lang, $__allowedLangs, true)) {
         <nav class="hidden lg:block border-t border-border bg-card">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center gap-1 h-12">
-                    <a href="<?= url('/') ?>" class="px-4 py-2 text-sm font-bold text-foreground/70 hover:text-primary hover:bg-primary/8 rounded-lg transition-all <?= ($_SERVER['REQUEST_URI'] ?? '/') === '/' || ($_SERVER['REQUEST_URI'] ?? '/') === '/index.php' ? 'text-primary bg-primary/10' : '' ?>">
-                        <i class="fas fa-home mr-1.5"></i>ໜ້າຫຼັກ
+                    <a href="<?= url('/') ?>" class="px-4 py-2 text-sm font-bold text-foreground/70 hover:text-primary hover:bg-primary/8 rounded-lg transition-all <?= is_menu_active('/') ? 'text-primary bg-primary/10' : '' ?>">
+                        <i class="fas fa-building mr-1.5"></i>ກ່ຽວກັບບໍລິສັດ
                     </a>
-                    <a href="<?= url('/products') ?>" class="px-4 py-2 text-sm font-bold text-foreground/70 hover:text-primary hover:bg-primary/8 rounded-lg transition-all <?= strpos($_SERVER['REQUEST_URI'] ?? '', '/products') === 0 ? 'text-primary bg-primary/10' : '' ?>">
+                    <a href="<?= url('/shop') ?>" class="px-4 py-2 text-sm font-bold text-foreground/70 hover:text-primary hover:bg-primary/8 rounded-lg transition-all <?= is_menu_active('/shop') ? 'text-primary bg-primary/10' : '' ?>">
+                        <i class="fas fa-store mr-1.5"></i>ຮ້ານຄ້າ
+                    </a>
+                    <a href="<?= url('/products') ?>" class="px-4 py-2 text-sm font-bold text-foreground/70 hover:text-primary hover:bg-primary/8 rounded-lg transition-all <?= is_menu_active('/products') ? 'text-primary bg-primary/10' : '' ?>">
                         <i class="fas fa-box mr-1.5"></i>ສິນຄ້າທັງໝົດ
                     </a>
 
@@ -241,8 +244,12 @@ if (!in_array($__lang, $__allowedLangs, true)) {
         <div x-show="mobileMenu" x-collapse class="lg:hidden border-t border-border bg-card">
             <div class="px-4 py-3 space-y-1">
                 <a href="<?= url('/') ?>" class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-bold text-foreground/85 hover:bg-primary/8 hover:text-primary transition-all">
-                    <span class="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-primary"><i class="fas fa-home"></i></span>
-                    ໜ້າຫຼັກ
+                    <span class="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-primary"><i class="fas fa-building"></i></span>
+                    ກ່ຽວກັບບໍລິສັດ
+                </a>
+                <a href="<?= url('/shop') ?>" class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-bold text-foreground/85 hover:bg-primary/8 hover:text-primary transition-all">
+                    <span class="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-primary"><i class="fas fa-store"></i></span>
+                    ຮ້ານຄ້າ
                 </a>
                 <a href="<?= url('/products') ?>" class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-bold text-foreground/85 hover:bg-primary/8 hover:text-primary transition-all">
                     <span class="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-fuchsia-600"><i class="fas fa-box"></i></span>
@@ -475,7 +482,8 @@ if (!in_array($__lang, $__allowedLangs, true)) {
                 <div>
                     <h3 class="text-sm font-black text-white uppercase tracking-wider mb-4">ເມນູດ່ວນ</h3>
                     <ul class="space-y-2.5">
-                        <li><a href="<?= url('/') ?>" class="text-sm text-gray-400 hover:text-white transition-colors">ໜ້າຫຼັກ</a></li>
+                        <li><a href="<?= url('/') ?>" class="text-sm text-gray-400 hover:text-white transition-colors">ກ່ຽວກັບບໍລິສັດ</a></li>
+                        <li><a href="<?= url('/shop') ?>" class="text-sm text-gray-400 hover:text-white transition-colors">ຮ້ານຄ້າ</a></li>
                         <li><a href="<?= url('/products') ?>" class="text-sm text-gray-400 hover:text-white transition-colors">ສິນຄ້າທັງໝົດ</a></li>
                         <li><a href="<?= url('/cart') ?>" class="text-sm text-gray-400 hover:text-white transition-colors">ກະຕ່າສິນຄ້າ</a></li>
                         <li><a href="<?= url('/login-customer') ?>" class="text-sm text-gray-400 hover:text-white transition-colors">ເຂົ້າສູ່ລະບົບ</a></li>

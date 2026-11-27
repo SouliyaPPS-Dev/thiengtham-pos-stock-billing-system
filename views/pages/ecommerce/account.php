@@ -1,7 +1,7 @@
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8" x-data="{ activeTab: window.location.hash.replace('#', '') || 'profile' }">
 
     <div class="flex items-center gap-2 text-sm text-muted-foreground mb-6">
-        <a href="<?= url('/') ?>" class="hover:text-sky-600 transition-colors"><i class="fas fa-home"></i></a>
+        <a href="<?= url('/shop') ?>" class="hover:text-sky-600 transition-colors"><i class="fas fa-store"></i></a>
         <span>/</span>
         <span class="text-foreground/85 font-bold">ບັນຊີຂອງຂ້ອຍ</span>
     </div>

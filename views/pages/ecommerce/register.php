@@ -135,7 +135,7 @@
             </div>
 
             <div class="mt-4 text-center">
-                <a href="<?= url('/') ?>" class="text-sm text-muted-foreground hover:text-foreground/70">
+                <a href="<?= url('/shop') ?>" class="text-sm text-muted-foreground hover:text-foreground/70">
                     <i class="fas fa-arrow-left mr-1"></i> ກັບໄປໜ້າຫຼັກ
                 </a>
             </div>

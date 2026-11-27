@@ -71,7 +71,7 @@ class HomeController
 
         return view('pages.ecommerce.home', [
             'layout' => 'ecommerce',
-            'title' => 'ໜ້າຫຼັກ',
+            'title' => 'ຮ້ານຄ້າ',
             'featured' => $featured,
             'categories' => $categories,
             'banners' => $banners,
@@ -82,10 +82,21 @@ class HomeController
         ]);
     }
 
+    public function landing()
+    {
+        $cartCount = $this->getCartCount();
+        return view('pages.ecommerce.landing', [
+            'layout' => 'ecommerce',
+            'title' => 'ກ່ຽວກັບບໍລິສັດ',
+            'cartCount' => $cartCount,
+            'hero' => false,
+        ]);
+    }
+
     public function login()
     {
         if (isset($_SESSION['customer'])) {
-            $this->redirect('/');
+            $this->redirect('/shop');
         }
 
         $cartCount = $this->getCartCount();
@@ -126,7 +137,7 @@ class HomeController
                     'village' => $customer['village'] ?? '',
                 ];
 
-                $redirect = $_SESSION['checkout_redirect'] ?? '/';
+                $redirect = $_SESSION['checkout_redirect'] ?? '/shop';
                 unset($_SESSION['checkout_redirect']);
                 $this->redirect($redirect);
             }
@@ -149,7 +160,7 @@ class HomeController
     public function register()
     {
         if (isset($_SESSION['customer'])) {
-            $this->redirect('/');
+            $this->redirect('/shop');
         }
 
         $cartCount = $this->getCartCount();
@@ -220,7 +231,7 @@ class HomeController
                 'longitude' => $customer['longitude'] ?? '',
             ];
 
-            $this->redirect('/', ['registered' => 1]);
+            $this->redirect('/shop', ['registered' => 1]);
         }
 
         return view('pages.ecommerce.register', [
@@ -233,7 +244,7 @@ class HomeController
     public function logout()
     {
         unset($_SESSION['customer']);
-        $this->redirect('/');
+        $this->redirect('/shop');
     }
 
     private function getCartCount()
